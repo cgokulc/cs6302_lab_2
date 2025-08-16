@@ -14,11 +14,8 @@ BEGIN
             LEAVE read_loop;
         END IF;
         
-        -- You could add a check here to see if they have watched something before calling the procedure.
-        -- SELECT COUNT(*) INTO has_history FROM WatchHistory WHERE SubscriberID = sub_id;
-        -- IF has_history > 0 THEN
             CALL GetWatchHistoryBySubscriber(sub_id);
-        -- END IF;
+        -- this function is from q2
     END LOOP;
 
     CLOSE cur_subscribers;

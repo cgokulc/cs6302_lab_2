@@ -3,12 +3,12 @@ CREATE PROCEDURE GetWatchHistoryBySubscriber(IN sub_id INT)
 BEGIN
     SELECT 
         S.Title,
-        WH.WatchTime
+        H.WatchTime
     FROM 
-        WatchHistory WH
+        WatchHistory H
     JOIN 
-        Shows S ON WH.ShowID = S.ShowID
+        Shows S ON H.ShowID = S.ShowID
     WHERE 
-        WH.SubscriberID = sub_id;
+        H.SubscriberID = sub_id;
 END$$
 DELIMITER ;
